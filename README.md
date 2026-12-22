@@ -108,15 +108,14 @@ Die Site ist eine 1:1-Kopie des offiziellen `gh-pages`-Builds. Ein Update ersetz
 
 **Real auf Proxmox VE 9.1.1 getestet (2026-12-22, ProxSmartHome 10.120.1.11):**
 - Veröffentlichter One-Liner (`raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh`) = HTTP 200; SHA-256 lokal = remote (`89d1277708174e645d511fddf540f6ce221788c924b5ab0aa13d00c9f9974ded`), Installer-Commit `ab648a7`
-- **Frischer Install** über den veröffentlichten One-Liner → **EXIT=0**
-  - CT `109` `lightweight-charts` @ `10.120.1.213:8798`, Storage `local` (Thin-Pool-Reserve nicht erfüllt → `dir`, 15,0 GB frei), `unprivileged: 1`, `onboot: 1`, `features: nesting=1,keyctl=1`, 1 vCPU / 512 MB RAM / 4 GB Disk
-  - Upstream-Site: `gh-pages`-Commit `46857110898f087e91ceec4b7510d0479f72d48a`, Library `v5.4.0`, 150 MB
+- **Kompletter User-Durchlauf** exakt wie oben beschrieben: bestehenden CT per veröffentlichtem `-- --uninstall --yes` entfernt (**EXIT=0**), danach den nackten README-One-Liner (ohne Optionen) frisch ausgeführt → **EXIT=0**
+  - CT `109` `lightweight-charts` @ `10.120.1.126:8798`, Storage `local` (Thin-Pool-Reserve nicht erfüllt → `dir`, 14,9 GB frei), `unprivileged: 1`, `onboot: 1`, `features: nesting=1,keyctl=1`, 1 vCPU / 512 MB RAM / 4 GB Disk
+  - Upstream-Site: `gh-pages`-Commit `46857110898f087e91ceec4b7510d0479f72d48a`, Library `v5.4.0`, 150 MB, `deployed_at` `2026-12-22T14:53:33Z`
   - `systemctl is-active nginx` = `active`
   - HTTP vom Host: `/` = `302`, `/lightweight-charts/` = `200`, `/lightweight-charts/docs` = `200`; Dotfile `.lwc-version` = `403`; `docs.md` = `200` (`text/markdown; charset=utf-8`); `lwc-local.css` im HTML eingebunden (`sub_filter`)
-- **Reboot-Test** (`pct reboot 109`): Service wieder `active`, IP `10.120.1.213` unverändert, `onboot: 1`, HTTP wieder `302`/`200`/`200`, Overlay aktiv
-- **Update-Test** (derselbe veröffentlichte One-Liner mit `-- --update`): **EXIT=0**, bestehender Port `8798` übernommen, Site neu geklont (Commit unverändert aktuell), `deployed_at` neu (`2026-12-22T14:39:59Z`), Service + HTTP grün
-- **Status-Test** (`-- --status`): **EXIT=0** – CT `109 (running)`, nginx läuft, Redirect `302`, Doku-Site `200`, Docs `200`
-- **Uninstall-Pfad** (an einem vorherigen Test-CT 109 via veröffentlichtem `-- --uninstall --yes`): **EXIT=0**, CT entfernt; der finale CT 109 bleibt als Live-Instanz stehen
+- **Reboot-Test** (`pct reboot 109`): Service wieder `active`, IP `10.120.1.126` unverändert, `onboot: 1`, HTTP wieder `302`/`200`/`200`, Overlay aktiv
+- **Update-Test** (derselbe veröffentlichte One-Liner mit `-- --update`): **EXIT=0**, bestehender Port `8798` übernommen, Site neu geklont, `deployed_at` neu (`2026-12-22T14:55:26Z`), Service + HTTP grün
+- **Status-Test** (`-- --status`): **EXIT=0** – CT `109 (running)`, IP `10.120.1.126`, Port `8798`, nginx läuft, Redirect `302`, Doku-Site `200`, Docs `200`
 - **UI-Mobile-Check** gegen die Live-Instanz: **61 OK, 0 Probleme** bei 320/360/375/390/414/430 px (Root-Redirect, 7 Routen × 6 Breiten inkl. Chart-iframes); keine Console-Errors, keine same-origin 404er; Screenshots bei 320/390 px gesichert
 
 ## Lizenz
