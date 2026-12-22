@@ -287,9 +287,21 @@ def main() -> int:
                 has_touch=True,
                 device_scale_factor=3,
             )
-            page = ctx.new_page()
             origin = urlsplit(BASE)
             base_origin = f"{origin.scheme}://{origin.netloc}"
+
+            # Externe Ressourcen (Web-Fonts, Algolia) nicht abwarten: leer beantworten.
+            # Die Site muss auch ohne Internet vollständig funktionieren; verhindert
+            # außerdem Hänger, wenn eine CDN-Verbindung im Testnetz langsam ist.
+            def _offline_external(route, request, _origin=base_origin):
+                url = request.url
+                if url.startswith(_origin) or url.startswith(("data:", "blob:", "about:")):
+                    route.continue_()
+                else:
+                    route.fulfill(status=200, content_type="text/plain", body="")
+
+            ctx.route("**/*", _offline_external)
+            page = ctx.new_page()
 
             console_errors: list[str] = []
             bad_responses: list[str] = []
