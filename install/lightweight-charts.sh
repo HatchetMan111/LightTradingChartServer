@@ -19,7 +19,7 @@
 #    - Update = erneuter gh-pages-Clone + atomarer Verzeichnis-Swap.
 #
 #  Installation (auf dem Proxmox-Host als root):
-#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)"
+#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)"
 #
 #  Mit Optionen (direkt hinter dem schließenden Anführungszeichen):
 #    ... " --id 210 --port 8798 --ip 192.168.1.50/24 --gateway 192.168.1.1
@@ -65,7 +65,7 @@ LOG_FILE="/tmp/lightweight-charts-installer-$(date +%Y%m%d-%H%M%S).log"
 # Der fertige Einzeiler für Hinweise/Fehlerausgaben – exakt kopierbar (Optionen
 # hinter dem schließenden Anführungszeichen; der Installer erkennt sie via $0-Fallback)
 # shellcheck disable=SC2016  # Absicht: Literal, das zum Ausgeben gedacht ist
-ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)"'
+ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)"'
 
 # ── Farben & Logging ───────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'

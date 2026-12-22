@@ -7,13 +7,13 @@ One-Click-Installer für Proxmox VE: hostet die **offizielle Dokumentation und i
 ## One-Liner (auf dem Proxmox-Host als root)
 
 ```bash
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)"
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)"
 ```
 
 Mit Optionen (direkt hinter dem schließenden Anführungszeichen):
 
 ```bash
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)" -- --id 210 --port 8798
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)" -- --id 210 --port 8798
 ```
 
 Das Script fragt nichts ab (non-interaktiv), legt einen Debian-LXC an, installiert `nginx`, klont den `gh-pages`-Branch flach nach `/var/www/lightweight-charts` und verifiziert Service + HTTP + Seitentitel.
@@ -68,13 +68,13 @@ Die Site belegt ~160 MB (gh-pages-Clone ~151 MB + Debian/nginx). RAM und CPU sin
 
 ```bash
 # Update (holt den aktuellen gh-pages-Build, übernimmt bestehenden Port)
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)" -- --update
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)" -- --update
 
 # Status
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)" -- --status
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)" -- --status
 
 # Deinstall (fragt nach Bestätigung; nicht-interaktiv mit --yes)
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightweightCharts-Proxmox/main/install/lightweight-charts.sh)" -- --uninstall
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/LightTradingChartServer/main/install/lightweight-charts.sh)" -- --uninstall
 ```
 
 Die Site ist eine 1:1-Kopie des offiziellen `gh-pages`-Builds. Ein Update ersetzt sie komplett (atomarer Swap); es gibt keine Nutzerdaten im Container.

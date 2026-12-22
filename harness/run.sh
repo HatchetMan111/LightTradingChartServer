@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  📈 LightweightCharts-Proxmox – Mock-Harness
+#  📈 LightTradingChartServer – Mock-Harness
 #  Testet install/lightweight-charts.sh End-to-End gegen gemockte Proxmox-/
 #  Container-Umgebung:
 #   - `unshare -rm` mappt den Harness-User auf root (EUID-Prüfung des Scripts)
@@ -588,7 +588,7 @@ VHOST="$MK/etc/nginx/sites-available/lightweight-charts"
 CT_CREATE="$HS/ct_130.create"
 
 echo "════════════════════════════════════════════════════════════"
-echo " 📈 LightweightCharts-Proxmox Harness – $(date +%H:%M:%S)"
+echo " 📈 LightTradingChartServer Harness – $(date +%H:%M:%S)"
 echo "════════════════════════════════════════════════════════════"
 
 # ════════════════ A. Argumente & Grundlagen ════════════════
